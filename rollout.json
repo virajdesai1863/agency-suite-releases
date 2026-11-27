@@ -1,0 +1,15 @@
+{
+ "sequence": 1,
+ "published": "2026-11-27T13:55:19Z",
+ "default": "stable",
+ "groups": {
+  "stable": {
+   "name": "Stable",
+   "version": "latest",
+   "test_features": []
+  }
+ },
+ "agencies": {},
+ "checkin": "https://agency-suite-checkin.virajdesai1863-d72.workers.dev",
+ "format": "agency-suite-rollout/1"
+}
