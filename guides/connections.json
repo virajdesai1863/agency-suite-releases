@@ -1,0 +1,235 @@
+{
+ "version": 1,
+ "about": "Set-up guides for Settings › Connections. The app reads the latest copy of this file from the releases repo (guides/connections.json) once a day, so steps can be fixed without a new release; this copy ships with the app for when it's offline. one_click.status: coming_soon until the platform approves our app.",
+ "email": {
+  "subject": "API access for {agency}'s reporting – {platform}",
+  "body": "Hi,\n\nWe use Agency Suite to report on our campaigns. It reads performance data only – it never changes anything in the account.\n\nCould you please arrange {what}?\n\nThe access is read-only and only for reporting on our own ad accounts.\n\nThank you,\n{name}\n{agency}"
+ },
+ "platforms": {
+  "google_ads": {
+   "name": "Google",
+   "steps": [
+    "In Google Cloud (console.cloud.google.com) enable the Google Ads API, Google Analytics Data API and Google Analytics Admin API.",
+    "APIs & Services > OAuth consent screen: set it up and publish it (In production), so the sign-in doesn't expire after 7 days.",
+    "APIs & Services > Credentials > Create credentials > OAuth client ID > Desktop app, then download its JSON file.",
+    "Choose that file below and click Sign in. A Google page opens in your browser: sign in with the account that can see your ad accounts and GA4."
+   ],
+   "link": "",
+   "email_what": "a Google Ads API developer token for our MCC (Basic access is enough), so our reporting tool can read campaign performance",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "meta": {
+   "name": "Meta",
+   "steps": [
+    "developers.facebook.com: create an app (type Business, use case 'Create & manage ads with Marketing API') – one app is enough for all your Business Managers.",
+    "In each Business Manager: Business settings > Accounts > Apps > Add > 'Connect an app ID' (if the app belongs to another Business Manager).",
+    "Business settings > Users > System users > Add (role Employee). Assign assets > Ad accounts > tick them with 'View performance'.",
+    "Generate new token: choose the app, expiry Never, permission ads_read only. Paste it below."
+   ],
+   "link": "",
+   "email_what": "a system user with 'View performance' on our ad accounts and the ads_read permission for our Business app",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "stackadapt": {
+   "name": "StackAdapt",
+   "steps": [
+    "In StackAdapt: API keys > create a GraphQL key with read-only access to all your advertisers, expiry none.",
+    "Copy it straight away – it's only shown once. Add one key per StackAdapt seat."
+   ],
+   "link": "",
+   "email_what": "a read-only GraphQL API key with access to all our advertisers",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "tiktok": {
+   "name": "TikTok",
+   "steps": [
+    "business-api.tiktok.com: register as a developer and create an app with the Ad Account Management and Reporting permissions (read only is enough).",
+    "Authorise the app on your ad accounts / Business Center with the app's authorisation link, and exchange the auth code for a long-term access token.",
+    "Paste the App ID, App secret and the access token below. Add one connection per Business Center if you have several."
+   ],
+   "link": "https://business-api.tiktok.com/portal/docs",
+   "email_what": "access to the TikTok API for Business for our developer app (Reporting and Ad Account Management, read-only)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "snapchat": {
+   "name": "Snapchat",
+   "steps": [
+    "Snapchat Business Manager > Business details > OAuth apps: create an app (redirect URL e.g. https://localhost).",
+    "Open the app's authorisation link once with the login that can see your ad accounts (scope snapchat-marketing-api) and exchange the code for a refresh token.",
+    "Paste the Client ID, Client secret and refresh token below."
+   ],
+   "link": "https://developers.snap.com/api/marketing-api/Ads-API/introduction",
+   "email_what": "Marketing API access for our Snapchat developer app (read-only reporting on our ad accounts)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "pinterest": {
+   "name": "Pinterest",
+   "steps": [
+    "developers.pinterest.com: create an app and request Marketing API (ads) access.",
+    "Authorise the app once with the business login that can see your ad accounts (scopes ads:read, user_accounts:read) and exchange the code for a refresh token.",
+    "Paste the App ID, App secret and refresh token below."
+   ],
+   "link": "https://developers.pinterest.com/docs/api/v5/",
+   "email_what": "Pinterest API v5 access for our developer app with the ads:read scope on our ad accounts",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "linkedin": {
+   "name": "LinkedIn",
+   "steps": [
+    "linkedin.com/developers: create an app linked to your company page and request the Advertising API product.",
+    "Authorise the app once with a login that has access to your ad accounts (scopes r_ads, r_ads_reporting) and exchange the code for a refresh token (refresh tokens need programmatic refresh tokens enabled for the app).",
+    "Paste the Client ID, Client secret and refresh token below."
+   ],
+   "link": "https://learn.microsoft.com/en-us/linkedin/marketing/",
+   "email_what": "Advertising API (Marketing Developer Platform) access for our LinkedIn app, read-only reporting (r_ads_reporting, r_ads)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "x": {
+   "name": "X",
+   "steps": [
+    "developer.x.com: create a project and app, then apply for Ads API access for it.",
+    "In the app's Keys and tokens: copy the API key and secret, and generate an access token and secret for a user that has access to your ad accounts.",
+    "Paste all four below."
+   ],
+   "link": "https://docs.x.com/x-ads-api/analytics",
+   "email_what": "X Ads API access for our developer app (read-only analytics on our ad accounts)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "adswizz": {
+   "name": "AdsWizz",
+   "steps": [
+    "Ask your AdsWizz account manager for reporting API access (read only) and the API documentation.",
+    "Paste the API address and the credentials they give you below.",
+    "Send the API documentation to whoever maintains Report Generator so the data pull can be switched on."
+   ],
+   "link": "",
+   "email_what": "API access to AdsWizz reporting for our seat, and the API documentation",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "ttd": {
+   "name": "The Trade Desk",
+   "steps": [
+    "In The Trade Desk, make an API token for your user (Developer portal › API tokens), with reporting access.",
+    "In My Reports, make a report template by day with: Date, Campaign, Campaign ID, Ad Group, Ad Group ID, Impressions, Clicks, Advertiser Cost (Adv Currency), Player Completed Views and Total Conversions (add Device Type and Region for those breakdowns). Note its template ID.",
+    "Paste your Partner ID, the API token and the template ID below."
+   ],
+   "link": "https://partner.thetradedesk.com/v3/portal/api/doc/ApiOverview",
+   "email_what": "an API token with reporting access for our partner, and permission to use My Reports templates via the API",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "dv360": {
+   "name": "Display & Video 360",
+   "steps": [
+    "Uses your Google sign-in. In Google Cloud, enable the 'Display & Video 360 API' and the 'DoubleClick Bid Manager API' for the project your sign-in uses, then sign in to Google again so DV360 is added to it. The Google account needs access to your DV360 partner."
+   ],
+   "link": "https://developers.google.com/display-video/api/guides/getting-started/overview",
+   "email_what": "Display & Video 360 API and Bid Manager API access for our Google sign-in (read-only reporting)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "microsoft_ads": {
+   "name": "Microsoft Advertising",
+   "steps": [
+    "Microsoft Advertising › Tools › Developer portal (developers.ads.microsoft.com): sign in with a Super Admin user and request a developer token.",
+    "Microsoft Entra admin centre (entra.microsoft.com) › App registrations › New registration: name it, choose \"Accounts in any organizational directory and personal Microsoft accounts\", and add the redirect address https://login.microsoftonline.com/common/oauth2/nativeclient (Mobile and desktop).",
+    "Copy the Application (client) ID. You only need a client secret if you registered a web app.",
+    "Sign in once with the Microsoft Advertising user who can see your accounts (scope https://ads.microsoft.com/msads.manage offline_access) and exchange the code for a refresh token.",
+    "Paste the developer token, Application (client) ID, client secret (if any) and refresh token below, then click Test connection. Type yes in Sandbox to try Microsoft's test environment first."
+   ],
+   "link": "https://learn.microsoft.com/en-us/advertising/guides/get-started",
+   "email_what": "a Microsoft Advertising API developer token for our agency's Microsoft Advertising manager account, so our reporting tool can read campaign performance (read-only)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "reddit": {
+   "name": "Reddit",
+   "steps": [
+    "Ask your Reddit Ads account manager for Reddit Ads API access for your business (the email below does this).",
+    "reddit.com/prefs/apps: create an app of type \"web app\" with the redirect address you'll use, and note its Client ID (under the name) and secret.",
+    "Authorise the app once with a Reddit login that can see your ad accounts (scope adsread, duration permanent) and exchange the code for a refresh token.",
+    "Paste the Client ID, Client secret and refresh token below, then click Test connection."
+   ],
+   "link": "https://ads-api.reddit.com/docs/v3/",
+   "email_what": "Reddit Ads API (v3) access for our developer app with the adsread scope on our ad accounts, so our reporting tool can read campaign performance (read-only)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "amazon_ads": {
+   "name": "Amazon Ads",
+   "steps": [
+    "Ask your Amazon Ads account manager for Amazon Ads API access for your agency (the email below does this), or apply at advertising.amazon.com/API.",
+    "developer.amazon.com › Login with Amazon: create a security profile, add an allowed return address, and note its Client ID and Client secret. Amazon links it to your API access.",
+    "Sign in once with the Amazon Ads user who can see your advertisers (scope advertising::campaign_management) and exchange the code for a refresh token.",
+    "Paste the Client ID, Client secret and refresh token below. Region: EU for Ireland and the UK (blank), NA for North America, FE for Japan and Australia. Then click Test connection."
+   ],
+   "link": "https://advertising.amazon.com/API/docs/en-us/guides/get-started/overview",
+   "email_what": "Amazon Ads API access for our agency (Sponsored Products, Sponsored Brands and Sponsored Display reporting), so our reporting tool can read campaign performance (read-only)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "amazon_dsp": {
+   "name": "Amazon DSP",
+   "steps": [
+    "You need an Amazon DSP seat (your agency's or the advertiser's). Ask your Amazon DSP account manager to add DSP reporting to your Amazon Ads API access (the email below does this).",
+    "Use the same Login with Amazon security profile as Amazon Ads (Client ID and Client secret), signed in with a user who can see the DSP advertisers.",
+    "Paste the Client ID, Client secret, refresh token and region below, then click Test connection. Your DSP advertisers are listed as accounts."
+   ],
+   "link": "https://advertising.amazon.com/API/docs/en-us/guides/dsp/overview",
+   "email_what": "Amazon DSP reporting access through the Amazon Ads API for our DSP seat and advertisers, so our reporting tool can read order and line item performance (read-only)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "apple_ads": {
+   "name": "Apple Ads",
+   "steps": [
+    "Apple Ads (ads.apple.com) › Account settings › User management: invite an API user with the role API Account Read Only for your organisations.",
+    "Make a private key and its public key on your computer (Apple's guide shows the two openssl commands). Keep the private key safe.",
+    "Sign in as the API user › Account settings › API: upload the public key. Apple shows the Client ID, Team ID and Key ID.",
+    "Paste the Client ID, Team ID, Key ID and the whole private key (BEGIN and END lines too) below, then click Test connection."
+   ],
+   "link": "https://developer.apple.com/documentation/apple_ads",
+   "email_what": "an Apple Ads API user with the API Account Read Only role on our organisations, so our reporting tool can read campaign performance (read-only)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  },
+  "criteo": {
+   "name": "Criteo",
+   "steps": [
+    "developers.criteo.com: create an app with the Analytics (read) permission, and note its Client ID and Client secret.",
+    "Send the app's consent link to the advertiser's Criteo admin (or open it yourself if you manage the account) so the app can see those advertisers.",
+    "Paste the Client ID and Client secret below. Leave API version blank unless Criteo has retired it, then click Test connection."
+   ],
+   "link": "https://developers.criteo.com/marketing-solutions/docs/welcome-to-criteo",
+   "email_what": "Marketing Solutions API access for our developer app with Analytics read permission on our advertisers, so our reporting tool can read campaign performance (read-only)",
+   "one_click": {
+    "status": "coming_soon"
+   }
+  }
+ }
+}
