@@ -1,6 +1,6 @@
 {
  "version": 1,
- "about": "Set-up guides for Settings › Connections. The app reads the latest copy of this file from the releases repo (guides/connections.json) once a day, so steps can be fixed without a new release; this copy ships with the app for when it's offline. one_click.status: coming_soon until the platform approves our app.",
+ "about": "Set-up guides for Settings › Connections. The app reads the latest copy of this file from the releases repo (guides/connections.json) once a day, so steps can be fixed without a new release; this copy ships with the app for when it's offline. one_click.status: coming_soon until the platform approves our app. gaps: what isn't read yet or hasn't been checked, shown in the Connect dialog and on the 'Not yet verified' badge. verified: true once a platform has been checked against a real account (the badge goes).",
  "email": {
   "subject": "API access for {agency}'s reporting – {platform}",
   "body": "Hi,\n\nWe use Agency Suite to report on our campaigns. It reads performance data only – it never changes anything in the account.\n\nCould you please arrange {what}?\n\nThe access is read-only and only for reporting on our own ad accounts.\n\nThank you,\n{name}\n{agency}"
@@ -70,20 +70,31 @@
    "email_what": "Marketing API access for our Snapchat developer app (read-only reporting on our ad accounts)",
    "one_click": {
     "status": "coming_soon"
-   }
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "Reach isn't read yet."
+   ],
+   "verified": false
   },
   "pinterest": {
    "name": "Pinterest",
    "steps": [
     "developers.pinterest.com: create an app and request Marketing API (ads) access.",
-    "Authorise the app once with the business login that can see your ad accounts (scopes ads:read, user_accounts:read) and exchange the code for a refresh token.",
+    "Authorise the app once with the business login that can see your ad accounts (scopes ads:read, user_accounts:read) and exchange the code for a refresh token. It lasts a year: the app reminds you before it runs out.",
     "Paste the App ID, App secret and refresh token below."
    ],
    "link": "https://developers.pinterest.com/docs/api/v5/",
    "email_what": "Pinterest API v5 access for our developer app with the ads:read scope on our ad accounts",
    "one_click": {
     "status": "coming_soon"
-   }
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "No hour of day breakdown yet.",
+    "Reach isn't read yet."
+   ],
+   "verified": false
   },
   "linkedin": {
    "name": "LinkedIn",
@@ -109,7 +120,12 @@
    "email_what": "X Ads API access for our developer app (read-only analytics on our ad accounts)",
    "one_click": {
     "status": "coming_soon"
-   }
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "Reach isn't read yet."
+   ],
+   "verified": false
   },
   "adswizz": {
    "name": "AdsWizz",
@@ -155,13 +171,19 @@
     "Microsoft Entra admin centre (entra.microsoft.com) › App registrations › New registration: name it, choose \"Accounts in any organizational directory and personal Microsoft accounts\", and add the redirect address https://login.microsoftonline.com/common/oauth2/nativeclient (Mobile and desktop).",
     "Copy the Application (client) ID. You only need a client secret if you registered a web app.",
     "Sign in once with the Microsoft Advertising user who can see your accounts (scope https://ads.microsoft.com/msads.manage offline_access) and exchange the code for a refresh token.",
-    "Paste the developer token, Application (client) ID, client secret (if any) and refresh token below, then click Test connection. Type yes in Sandbox to try Microsoft's test environment first."
+    "Paste the developer token, Application (client) ID, client secret (if any) and refresh token below, then click Test connection. Type yes in the Sandbox box to try Microsoft's test environment first."
    ],
    "link": "https://learn.microsoft.com/en-us/advertising/guides/get-started",
    "email_what": "a Microsoft Advertising API developer token for our agency's Microsoft Advertising manager account, so our reporting tool can read campaign performance (read-only)",
    "one_click": {
     "status": "coming_soon"
-   }
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "Reach isn't read yet.",
+    "Ad previews show only ads that have already run: the API doesn't say when an ad was set up."
+   ],
+   "verified": false
   },
   "reddit": {
    "name": "Reddit",
@@ -175,7 +197,13 @@
    "email_what": "Reddit Ads API (v3) access for our developer app with the adsread scope on our ad accounts, so our reporting tool can read campaign performance (read-only)",
    "one_click": {
     "status": "coming_soon"
-   }
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "Only the location breakdown is read: no age, gender, device or hour of day yet.",
+    "Reach isn't read yet."
+   ],
+   "verified": false
   },
   "amazon_ads": {
    "name": "Amazon Ads",
@@ -189,7 +217,14 @@
    "email_what": "Amazon Ads API access for our agency (Sponsored Products, Sponsored Brands and Sponsored Display reporting), so our reporting tool can read campaign performance (read-only)",
    "one_click": {
     "status": "coming_soon"
-   }
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "Amazon gives no age, gender or location breakdowns. Device and hour of day aren't read yet.",
+    "Only Sponsored Products give search terms and keywords.",
+    "Not in Ad previews yet."
+   ],
+   "verified": false
   },
   "amazon_dsp": {
    "name": "Amazon DSP",
@@ -202,7 +237,13 @@
    "email_what": "Amazon DSP reporting access through the Amazon Ads API for our DSP seat and advertisers, so our reporting tool can read order and line item performance (read-only)",
    "one_click": {
     "status": "coming_soon"
-   }
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "Only the region and device breakdowns are read: no age, gender or hour of day yet.",
+    "Ad previews show only ads that have already run: the API doesn't say when an ad was set up."
+   ],
+   "verified": false
   },
   "apple_ads": {
    "name": "Apple Ads",
@@ -216,20 +257,113 @@
    "email_what": "an Apple Ads API user with the API Account Read Only role on our organisations, so our reporting tool can read campaign performance (read-only)",
    "one_click": {
     "status": "coming_soon"
-   }
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "Location is by country or region, not by county or city.",
+    "Not in Ad previews yet."
+   ],
+   "verified": false
   },
   "criteo": {
    "name": "Criteo",
    "steps": [
     "developers.criteo.com: create an app with the Analytics (read) permission, and note its Client ID and Client secret.",
     "Send the app's consent link to the advertiser's Criteo admin (or open it yourself if you manage the account) so the app can see those advertisers.",
-    "Paste the Client ID and Client secret below. Leave API version blank unless Criteo has retired it, then click Test connection."
+    "Paste the Client ID and Client secret below. Leave API version blank: only fill it in if a test says Criteo has retired the version the app uses. Then click Test connection."
    ],
    "link": "https://developers.criteo.com/marketing-solutions/docs/welcome-to-criteo",
    "email_what": "Marketing Solutions API access for our developer app with Analytics read permission on our advertisers, so our reporting tool can read campaign performance (read-only)",
    "one_click": {
     "status": "coming_soon"
-   }
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "Criteo gives no age, gender or location breakdowns: only device and hour of day.",
+    "Ad previews show only ads that have already run: the API doesn't say when an ad was set up."
+   ],
+   "verified": false
+  },
+  "yahoo_dsp": {
+   "name": "Yahoo DSP",
+   "steps": [
+    "Ask your Yahoo DSP account team to switch on API access for your user (read-only reporting).",
+    "In the DSP, open My Account › API access, click Activate and agree. Copy the Client ID and Client secret straight away: Yahoo shows the secret only once.",
+    "Paste them below and click Test connection. Your advertisers appear under Accounts."
+   ],
+   "link": "https://help.yahooinc.com/dsp-api/docs/setup-access-guide",
+   "email_what": "Yahoo DSP API access for my user, for reporting only (read-only: advertisers and the Reporting API), so our reporting tool can read campaign performance",
+   "one_click": {
+    "status": "coming_soon"
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "No region, age or gender breakdowns yet: device, exchange (publishers) and hour of day only.",
+    "Hour of day hasn't been checked against real report files.",
+    "Ad previews show only ads that have already run: the API doesn't say when an ad was set up."
+   ],
+   "verified": false
+  },
+  "spotify": {
+   "name": "Spotify",
+   "steps": [
+    "developer.spotify.com › Dashboard: create an app, tick Ads API, and add a redirect address (e.g. https://localhost). Note its Client ID and Client secret.",
+    "Accept the Ads API terms at adsmanager.spotify.com/api-terms with the Spotify user that manages your ad accounts (access can take up to an hour).",
+    "Open the app's authorisation link once with that user and exchange the code for a refresh token (Spotify's Ads API quick start shows how). Spotify's refresh tokens don't run out.",
+    "Paste the Client ID, Client secret and refresh token below and click Test connection."
+   ],
+   "link": "https://developer.spotify.com/documentation/ads-api/quick-start",
+   "email_what": "Spotify Ads API access for our developer app and our Ad Studio ad accounts, so our reporting tool can read campaign performance (read-only)",
+   "one_click": {
+    "status": "coming_soon"
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "Spotify's breakdowns (age, gender, platform, region) have no spend: each campaign's spend is shared out by impressions.",
+    "Breakdowns cover the 20 biggest campaigns. Spotify gives no hour of day breakdown.",
+    "Region hasn't been checked against real report files.",
+    "Ad previews show only ads that have already run: the API doesn't say when an ad was set up."
+   ],
+   "verified": false
+  },
+  "taboola": {
+   "name": "Taboola",
+   "steps": [
+    "Ask your Taboola account manager for Backstage API access: a Client ID and Client secret for your account (or your network account, to see every advertiser under it).",
+    "Paste the Client ID and Client secret below and click Test connection."
+   ],
+   "link": "https://developers.taboola.com/backstage-api/reference/client-credentials-flow",
+   "email_what": "Backstage API credentials (Client ID and Client secret, client credentials) for our account, for reporting only, so our reporting tool can read campaign performance (read-only)",
+   "one_click": {
+    "status": "coming_soon"
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "With more than 30 campaigns chosen, breakdowns cover the first 30.",
+    "Region and hour of day haven't been checked against real report files.",
+    "Ad previews show only ads that have already run: the API doesn't say when an ad was set up."
+   ],
+   "verified": false
+  },
+  "outbrain": {
+   "name": "Outbrain",
+   "steps": [
+    "Ask your Outbrain account manager to give your user Amplify API access.",
+    "Either type that user's Outbrain email and password below (the app signs in once a month and keeps only the token), or make a token at my.outbrain.com/create-token and paste it with the email (a token lasts 30 days: the app reminds you before it runs out).",
+    "Click Test connection. Your marketers appear under Accounts."
+   ],
+   "link": "https://developer.outbrain.com/docs/amplify/api/authentication/",
+   "email_what": "Amplify API access for my Outbrain user, for reporting only, so our reporting tool can read campaign performance (read-only)",
+   "one_click": {
+    "status": "coming_soon"
+   },
+   "gaps": [
+    "Not yet checked against a real account: built from the platform's own documentation.",
+    "Region and hour of day haven't been checked against real report files.",
+    "A pasted API token lasts 30 days. Add the password instead and the app renews it itself.",
+    "Ad previews show only ads that have already run: the API doesn't say when an ad was set up."
+   ],
+   "verified": false
   }
  }
 }
