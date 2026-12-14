@@ -1,6 +1,6 @@
 {
- "sequence": 1,
- "published": "2026-11-27T13:55:19Z",
+ "sequence": 2,
+ "published": "2026-12-14T13:31:27Z",
  "default": "stable",
  "groups": {
   "stable": {
@@ -9,7 +9,13 @@
    "test_features": []
   }
  },
- "agencies": {},
+ "agencies": {
+  "ag_dqdaxage": {
+   "test_features": [
+    "assistant"
+   ]
+  }
+ },
  "checkin": "https://agency-suite-checkin.virajdesai1863-d72.workers.dev",
  "format": "agency-suite-rollout/1"
 }
