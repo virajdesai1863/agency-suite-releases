@@ -81,11 +81,11 @@
    "name": "Pinterest",
    "steps": [
     "developers.pinterest.com: create an app and request Marketing API (ads) access.",
-    "Authorise the app once with the business login that can see your ad accounts (scopes ads:read, user_accounts:read) and exchange the code for a refresh token. It lasts a year: the app reminds you before it runs out.",
+    "Authorise the app once with the business login that can see your ad accounts (scopes ads:read, user_accounts:read, and pins:read and boards:read for ad pictures and text) and exchange the code for a refresh token. It lasts a year: the app reminds you before it runs out.",
     "Paste the App ID, App secret and refresh token below."
    ],
    "link": "https://developers.pinterest.com/docs/api/v5/",
-   "email_what": "Pinterest API v5 access for our developer app with the ads:read scope on our ad accounts",
+   "email_what": "Pinterest API v5 access for our developer app with the ads:read, pins:read and boards:read scopes on our ad accounts",
    "one_click": {
     "status": "coming_soon"
    },
